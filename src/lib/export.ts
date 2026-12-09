@@ -20,7 +20,7 @@ import { audienceLabel, KIND_LABEL } from '../data/taxonomy';
 import { totalMinutes } from '../domain/session';
 import type { Block, Draft } from '../domain/types';
 
-export const DISCLAIMER = 'Illustrative tender demonstrator — synthetic materials; not official Better Work guidance.';
+export const DISCLAIMER = 'Smart Toolbox demo by Metric AI Lab — synthetic materials; not official Better Work guidance.';
 
 const clock = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 
@@ -179,7 +179,7 @@ export async function exportDocx(d: Draft): Promise<string> {
   for (const c of d.checks.filter((c) => c.status === 'gap')) children.push(new Paragraph({ bullet: { level: 0 }, text: `Library gap: ${c.detail}` }));
 
   const doc = new Document({
-    creator: 'Smart Toolbox concept demo',
+    creator: 'Metric AI Lab — Smart Toolbox demo',
     title: d.title,
     description: DISCLAIMER,
     styles: {
